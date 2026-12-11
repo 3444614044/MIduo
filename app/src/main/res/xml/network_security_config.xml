@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  mimo_proxy 是自建服务，常部署在局域网用 HTTP 访问（如 http://192.168.x.x:8081），
+  主机 IP 无法预先写进白名单，因此默认放行明文。
+  小米官方域仍强制 HTTPS，避免登录页与 Cookie 走明文链路。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">mi.com</domain>
+        <domain includeSubdomains="true">xiaomi.com</domain>
+        <domain includeSubdomains="true">xiaomimimo.com</domain>
+        <domain includeSubdomains="true">xiaomi.cn</domain>
+        <domain includeSubdomains="true">miui.com</domain>
+    </domain-config>
+</network-security-config>

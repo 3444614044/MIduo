@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/space_l">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_remark"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/inputRemark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:autofillHints="username"
+            android:background="@drawable/bg_surface_card"
+            android:hint="@string/hint_remark"
+            android:importantForAutofill="noExcludeDescendants"
+            android:padding="@dimen/space_m"
+            android:singleLine="true"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/label_login_email"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/inputEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:autofillHints="emailAddress"
+            android:background="@drawable/bg_surface_card"
+            android:hint="@string/hint_login_email"
+            android:importantForAutofill="noExcludeDescendants"
+            android:inputType="textEmailAddress"
+            android:padding="@dimen/space_m"
+            android:singleLine="true"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:text="@string/label_login_password"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/inputPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:autofillHints="password"
+            android:background="@drawable/bg_surface_card"
+            android:hint="@string/hint_login_password"
+            android:importantForAutofill="noExcludeDescendants"
+            android:inputType="textPassword"
+            android:padding="@dimen/space_m"
+            android:singleLine="true"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/label_color_tag"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:id="@+id/colorRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/tag0"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="@dimen/space_s"
+                android:background="@drawable/bg_tag_dot"
+                android:contentDescription="@string/label_color_tag" />
+
+            <ImageButton
+                android:id="@+id/tag1"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="@dimen/space_s"
+                android:background="@drawable/bg_tag_dot"
+                android:contentDescription="@string/label_color_tag" />
+
+            <ImageButton
+                android:id="@+id/tag2"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="@dimen/space_s"
+                android:background="@drawable/bg_tag_dot"
+                android:contentDescription="@string/label_color_tag" />
+
+            <ImageButton
+                android:id="@+id/tag3"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="@dimen/space_s"
+                android:background="@drawable/bg_tag_dot"
+                android:contentDescription="@string/label_color_tag" />
+
+            <ImageButton
+                android:id="@+id/tag4"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="@dimen/space_s"
+                android:background="@drawable/bg_tag_dot"
+                android:contentDescription="@string/label_color_tag" />
+
+            <ImageButton
+                android:id="@+id/tag5"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_tag_dot"
+                android:contentDescription="@string/label_color_tag" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/label_start_page"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <Spinner
+            android:id="@+id/spinnerStartPage"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="@dimen/space_s" />
+
+        <EditText
+            android:id="@+id/inputCustomUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:background="@drawable/bg_surface_card"
+            android:hint="https://mimo.xiaomi.com/"
+            android:importantForAutofill="noExcludeDescendants"
+            android:inputType="textUri"
+            android:padding="@dimen/space_m"
+            android:singleLine="true"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/msg_login_hint"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnStartLogin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/action_start_login" />
+    </LinearLayout>
+</ScrollView>

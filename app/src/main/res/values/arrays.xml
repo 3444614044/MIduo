@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="start_page_entries">
+        <item>@string/start_page_mimo_chat</item>
+        <item>@string/start_page_mimo_studio</item>
+        <item>@string/start_page_mimo_platform</item>
+        <item>@string/start_page_account_center</item>
+        <item>@string/start_page_cloud</item>
+        <item>@string/start_page_custom</item>
+    </string-array>
+</resources>

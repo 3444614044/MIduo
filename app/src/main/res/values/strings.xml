@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">米多</string>
+    <string name="title_container">账号容器</string>
+
+    <!-- 账号列表 -->
+    <string name="list_empty_title">还没有账号</string>
+    <string name="list_empty_desc">添加一个小米账号，开始隔离管理</string>
+    <string name="action_add_account">添加账号</string>
+    <string name="msg_not_logged_in">尚未登录</string>
+
+    <!-- 添加 / 编辑账号 -->
+    <string name="label_remark">备注</string>
+    <string name="hint_remark">例如：家庭云</string>
+    <string name="label_color_tag">标识色</string>
+    <string name="label_start_page">起始页</string>
+    <string name="label_custom_url">自定义地址</string>
+    <string name="action_start_login">开始登录</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+
+    <string name="start_page_mimo_chat">MiMo Chat</string>
+    <string name="start_page_mimo_studio">MiMo Studio</string>
+    <string name="start_page_mimo_platform">MiMo 开放平台</string>
+    <string name="start_page_account_center">账号中心</string>
+    <string name="start_page_cloud">云服务</string>
+    <string name="start_page_shop">小米商城</string>
+    <string name="start_page_community">小米社区</string>
+    <string name="start_page_custom">自定义</string>
+
+    <!-- 容器页 -->
+    <string name="browser_back">后退</string>
+    <string name="browser_forward">前进</string>
+    <string name="browser_refresh">刷新</string>
+    <string name="browser_home">起始页</string>
+    <string name="browser_open_external">用浏览器打开</string>
+    <string name="browser_copy_link">复制链接</string>
+    <string name="browser_clear_data">清除本账号数据</string>
+    <string name="browser_mark_logged_in">登录已完成</string>
+    <string name="msg_login_hint">请在页面内完成登录，成功后会自动保存</string>
+    <string name="msg_login_detected">登录状态已保存</string>
+    <string name="msg_data_cleared">本账号数据已清除，需要重新登录</string>
+    <string name="msg_link_copied">链接已复制</string>
+
+    <!-- 登录凭据 -->
+    <string name="label_login_email">登录邮箱</string>
+    <string name="label_login_password">登录密码</string>
+    <string name="hint_login_email">用于自动填充登录页</string>
+    <string name="hint_login_password">仅保存在本机加密存储</string>
+    <string name="msg_credential_saved">凭据已保存到本机</string>
+    <string name="msg_captcha_manual">页面需要验证码，请在页面内手动输入完成登录</string>
+    <string name="msg_cookie_incomplete">Cookie 未取齐（ph / serviceToken / userId 缺一），请确认已登录成功</string>
+    <string name="msg_back_to_home">登录成功，返回主页</string>
+    <string name="pref_keep_in_app_title">始终在应用内打开</string>
+    <string name="pref_keep_in_app_summary">不跳转到外部浏览器，登录流程不被打断</string>
+    <string name="pref_auto_back_title">登录后自动返回</string>
+    <string name="pref_auto_back_summary">取到完整 Cookie 后自动关闭页面回到主页</string>
+
+    <!-- Cookie 上传 -->
+    <string name="action_upload_cookie">上传本账号 Cookie</string>
+    <string name="action_upload_all">一键上传全部账号</string>
+    <string name="msg_upload_ok">上传成功：%1$s</string>
+    <string name="msg_upload_fail">上传失败：%1$s</string>
+    <string name="msg_upload_no_cookie">未取到完整 Cookie（需 serviceToken / userId / ph）</string>
+    <string name="msg_upload_started">已开始上传…</string>
+
+    <!-- 设置 -->
+    <string name="title_settings">设置</string>
+    <string name="pref_lock_title">应用锁</string>
+    <string name="pref_lock_summary">使用指纹或面容解锁米多</string>
+    <string name="pref_lock_timeout_title">自动锁定时间</string>
+    <string name="pref_js_cleanup_title">页面净化</string>
+    <string name="pref_js_cleanup_summary">隐藏网页中的推广与冗余模块</string>
+    <string name="pref_ua_title">使用自定义 UA</string>
+    <string name="pref_ua_summary">以桌面版模式加载小米网页</string>
+    <string name="title_upload_server">Cookie 上传服务</string>
+    <string name="pref_server_url_title">服务器地址</string>
+    <string name="pref_admin_user_title">管理员账号</string>
+    <string name="pref_admin_pass_title">管理员密码</string>
+    <string name="pref_auto_upload_title">登录后自动上传</string>
+    <string name="pref_auto_upload_summary">检测到登录成功即自动上传本账号 Cookie</string>
+    <string name="action_test_connection">测试连接</string>
+    <string name="action_clear_all">清除全部账号数据</string>
+    <string name="msg_saved">已保存</string>
+    <string name="msg_clear_all_confirm">将清除全部 5 个账号的登录状态与缓存，且无法恢复。确定继续？</string>
+    <string name="msg_clear_all_done">已清除，需要重新登录</string>
+    <string name="msg_slot_recycled">槽位已占满，回收了最久未用的「%1$s」，该账号需重新登录</string>
+    <string name="msg_no_slot">没有可用槽位</string>
+    <string name="label_slot_usage">槽位占用 %1$d / %2$d</string>
+
+    <string name="title_about">关于与合规</string>
+    <string name="about_compliance">米多仅通过标准 WebView 加载小米官方公开网页，不写入系统小米账号、不需要 root、不逆向私有接口、不保存账号密码，全部数据保留在本机。</string>
+
+    <!-- 应用锁 -->
+    <string name="lock_title">已锁定</string>
+    <string name="lock_desc">请验证身份后继续</string>
+    <string name="lock_action_unlock">验证身份</string>
+    <string name="msg_lock_unavailable">设备未录入生物识别信息，请在系统设置中录入后使用</string>
+    <string name="msg_lock_failed">验证失败，请重试</string>
+
+    <string name="action_edit">编辑</string>
+    <string name="action_delete">删除</string>
+    <string name="msg_delete_confirm">删除「%1$s」？该账号的登录状态与缓存会一并清除。</string>
+    <string name="msg_deleted">已删除</string>
+    <string name="msg_need_logout_current">请先关闭该账号的容器页面再删除</string>
+</resources>

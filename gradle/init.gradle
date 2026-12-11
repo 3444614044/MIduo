@@ -1,0 +1,50 @@
+/**
+ * 可选：全局镜像加速（工程内 settings.gradle.kts 已内置，通常无需此文件）。
+ * 用法二选一：
+ *   1) 复制到 ~/.gradle/init.d/mirrors.gradle（对所有项目生效）
+ *   2) 构建时显式指定：./gradlew -I gradle/init.gradle :app:assembleDebug
+ *
+ * 仓库顺序与 settings.gradle.kts 保持一致。
+ * 腾讯云必须用 nexus/repository/maven-public 这个聚合入口，
+ * 旧的两条短路径已返回 404。
+ */
+def tencent = 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/'
+def aliyun = { name -> "https://maven.aliyun.com/repository/${name}" }
+def huawei = 'https://repo.huaweicloud.com/repository/maven/'
+
+allprojects {
+    buildscript {
+        repositories {
+            maven { url tencent }
+            maven { url aliyun('gradle-plugin') }
+            maven { url aliyun('google') }
+            maven { url huawei }
+            google()
+            mavenCentral()
+            gradlePluginPortal()
+        }
+    }
+    repositories {
+        maven { url tencent }
+        maven { url aliyun('google') }
+        maven { url aliyun('public') }
+        maven { url aliyun('central') }
+        maven { url huawei }
+        google()
+        mavenCentral()
+    }
+}
+
+settingsEvaluated { settings ->
+    settings.pluginManagement {
+        repositories {
+            maven { url tencent }
+            maven { url aliyun('gradle-plugin') }
+            maven { url aliyun('google') }
+            maven { url huawei }
+            google()
+            mavenCentral()
+            gradlePluginPortal()
+        }
+    }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#FF6900</color>
+    <color name="brand_dark">#E35C00</color>
+    <color name="primary">#FF6900</color>
+    <color name="primary_dark">#E35C00</color>
+    <color name="accent">#FF6900</color>
+
+    <color name="bg">#F5F5F7</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1F1F1F</color>
+    <color name="text_secondary">#757575</color>
+    <color name="divider">#E5E5EA</color>
+
+    <!-- 容器标识色候选 -->
+    <color name="tag_orange">#FF6900</color>
+    <color name="tag_blue">#2196F3</color>
+    <color name="tag_green">#4CAF50</color>
+    <color name="tag_purple">#9C27B0</color>
+    <color name="tag_red">#F44336</color>
+    <color name="tag_teal">#009688</color>
+
+    <color name="ic_launcher_background">#FF6900</color>
+</resources>

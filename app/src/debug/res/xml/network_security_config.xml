@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- debug 包全量放宽明文，方便连局域网/本机调试服务器；release 见 main 源集配置（默认允许明文，小米官方域强制 HTTPS） -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
