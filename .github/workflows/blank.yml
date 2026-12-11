@@ -1,3 +1,4 @@
+
 name: 构建 Android APK
 
 on:
@@ -36,32 +37,27 @@ jobs:
         # 两处同时开启会冲突。
 
       # 本仓库没有提交 gradlew / gradlew.bat / gradle-wrapper.jar（二进制文件）。
-      # GitHub runner 预装 Gradle，用它生成指向 8.2 的 wrapper；
-      # 万一 runner 没有 gradle，就下载官方发行包来生成。
-      # 注意：生成动作会重写 gradle-wrapper.properties 的 distributionUrl
-      # 指向 services.gradle.org，这对境外 runner 反而更快。
-      - name: 生成 Gradle Wrapper
-        run: |
-          set -e
-          if command -v gradle >/dev/null 2>&1; then
-            gradle wrapper --gradle-version 8.2 --distribution-type bin
-          else
-            curl -sSL -o /tmp/gradle.zip \
-              https://services.gradle.org/distributions/gradle-8.2-bin.zip
-            unzip -q /tmp/gradle.zip -d /tmp/gradle-dist
-            /tmp/gradle-dist/gradle-8.2/bin/gradle wrapper \
-              --gradle-version 8.2 --distribution-type bin
-          fi
-          chmod +x gradlew
-          ls -l gradlew gradle/wrapper/gradle-wrapper.jar
-
-      - name: 配置 Gradle（含依赖缓存）
+      # 不要用 runner 预装的 gradle 去跑「gradle wrapper」：runner 上的版本
+      # 会随时间升级（实测已是 9.9.3），而该任务在本工程目录执行时会
+      # 配置整个 build、加载 AGP 8.1.4 / Kotlin 1.9.22 / KSP 等旧插件，
+      # 与 Gradle 9 不兼容并触发 deprecation-as-error 导致失败。
+      # 直接让 setup-gradle 下载并固定 8.2，之后统一用 `gradle` 命令。
+      - name: 配置 Gradle 8.2（含依赖缓存）
         uses: gradle/actions/setup-gradle@v4
         with:
+          # 必须加引号：YAML 会把 8.2 解析成数字
+          gradle-version: '8.2'
           cache-read-only: ${{ github.event_name == 'pull_request' }}
 
       - name: 验证 Gradle 版本
-        run: ./gradlew --version
+        run: |
+          which -a gradle
+          gradle --version
+          # 断言：PATH 里生效的必须是我们指定的 8.2，不是 runner 预装版本
+          gradle --version | grep -q "Gradle 8.2" || {
+            echo "::error::PATH 中的 Gradle 不是 8.2，请检查 setup-gradle 是否生效"
+            exit 1
+          }
 
       - name: 安装 Android SDK
         uses: android-actions/setup-android@v3
@@ -77,9 +73,9 @@ jobs:
       # 工程 settings.gradle.kts 把国内镜像放在第一位（面向国内开发）。
       # GitHub 托管 runner 在境外，这里把官方源追加到仓库列表最前面，
       # 国内镜像保留在后面作兜底，避免首次同步卡在跨境请求上。
-      # 用 beforeSettings 而不是 allprojects：工程开了 FAIL_ON_PROJECT_REPOS，
-      # 项目级仓库声明会被 Gradle 直接拒绝。追加式也不需要 clear()，
-      # 不会碰到已锁定的仓库容器。
+      # 用 beforeSettings 而不是项目级仓库声明：工程开了
+      # FAIL_ON_PROJECT_REPOS，allprojects { repositories { ... } } 会被拒绝。
+      # 追加式也不需要 clear()，不会碰到已锁定的仓库容器。
       - name: 生成 CI 仓库配置
         run: |
           cat > ci-repos.gradle <<'GRADLE'
@@ -97,7 +93,7 @@ jobs:
           GRADLE
 
       - name: 编译 debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace -I ci-repos.gradle
+        run: gradle :app:assembleDebug --no-daemon --stacktrace -I ci-repos.gradle
 
       - name: 检查产物
         run: |
